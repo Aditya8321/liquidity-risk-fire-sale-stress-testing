@@ -1,0 +1,36 @@
+data:
+  universe_config: "configs/universe.yaml"
+  cache_prices: "data/raw/ohlcv.csv"
+
+portfolio:
+  nav0: 1000000                 # $1,000,000 notional NAV for liquidation sizing
+  liquidation_fraction: 0.30     # fraction of portfolio to unwind in stress
+  participation_rate: 0.10       # max % of ADV traded per day (10%)
+  horizon_days: 5               # liquidation horizon (days)
+
+liquidity:
+  adv_lookback: 60              # ADV lookback in days
+  spread_method: "hl"           # "hl" = (High-Low)/Close proxy
+  spread_k: 0.10                # converts HL vol proxy into spread proxy
+  impact_model: "sqrt"          # "sqrt" or "linear"
+  impact_eta: 0.15              # market impact coefficient (calibrated proxy)
+  impact_gamma: 0.50            # exponent for sqrt model
+
+risk:
+  lookback_days: 504
+  conf_levels: [0.95, 0.99]
+
+stress:
+  enabled: true
+  scenarios:
+    - name: "Liquidity Shock: ADV -50%, Spread x2, Impact x1.5"
+      adv_multiplier: 0.50
+      spread_multiplier: 2.0
+      impact_multiplier: 1.5
+    - name: "Severe Shock: ADV -70%, Spread x3, Impact x2.0"
+      adv_multiplier: 0.30
+      spread_multiplier: 3.0
+      impact_multiplier: 2.0
+
+outputs:
+  base_dir: "outputs"

@@ -1,0 +1,26 @@
+tickers:
+  - SPY
+  - QQQ
+  - IWM
+  - EFA
+  - EEM
+  - IEF
+  - TLT
+  - LQD
+  - HYG
+  - GLD
+
+start: "2010-01-01"
+end: null
+
+weights:
+  SPY: 0.20
+  QQQ: 0.10
+  IWM: 0.05
+  EFA: 0.10
+  EEM: 0.05
+  IEF: 0.20
+  TLT: 0.10
+  LQD: 0.10
+  HYG: 0.05
+  GLD: 0.05
